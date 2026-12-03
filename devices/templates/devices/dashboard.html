@@ -1,0 +1,45 @@
+{% extends "devices/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Network Overview</h1>
+    <p class="subtitle">Live counts from the NetPulse device inventory.</p>
+  </div>
+  <a class="btn" href="{% url 'admin:devices_device_add' %}">+ Add Device</a>
+</div>
+
+<section class="cards">
+  <div class="card">
+    <div class="label">Total Devices</div>
+    <div class="value" data-testid="total-devices">{{ total_devices }}</div>
+  </div>
+  <div class="card online">
+    <div class="label">Online</div>
+    <div class="value" data-testid="online-devices">{{ online_devices }}</div>
+  </div>
+  <div class="card offline">
+    <div class="label">Offline</div>
+    <div class="value" data-testid="offline-devices">{{ offline_devices }}</div>
+  </div>
+  <div class="card">
+    <div class="label">Locations</div>
+    <div class="value" data-testid="location-count">{{ location_count }}</div>
+  </div>
+</section>
+
+<section class="panel">
+  {% if total_devices %}
+    <h2>Inventory</h2>
+    <p>View, search and filter all {{ total_devices }} device{{ total_devices|pluralize }}.</p>
+    <a class="btn btn-secondary" href="{% url 'devices:device_list' %}">Open inventory</a>
+  {% else %}
+    <div class="empty-state">
+      <h3>No devices yet</h3>
+      <p>Add your first device through Django Admin to populate the dashboard.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+$ python manage.py seed_devices   # 1st run, fresh database
+Created: 15
+Already existing: 0
+Current total devices: 15
+
+$ python manage.py seed_devices   # 2nd run
+Created: 0
+Already existing: 15
+Current total devices: 15

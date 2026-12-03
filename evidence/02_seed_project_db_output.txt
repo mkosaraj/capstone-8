@@ -1,0 +1,4 @@
+$ python manage.py seed_devices   # project database (already seeded)
+Created: 0
+Already existing: 15
+Current total devices: 15
